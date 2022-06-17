@@ -51,7 +51,7 @@ grep -B 20 "KEY_TYPE=0 KEY_INDEX=0" $1 | grep -E "(KEY_TYPE=0 KEY_INDEX=0|rx_off
     echo "$cid $ro + $rt"
   fi
 done
-Once you know the bit position, copy that data with dd skip=xxx count=xxx and run the dumper in TCH mode on it. You need [blobutils](https://brmlab.cz/user/jenda/blobutils).
+Once you know the bit position, copy that data with dd skip=xxx count=xxx and run the dumper in TCH mode on it. You need blobutils.
 
 tetrapol_dump -t TCH -i infile.bits 2>/dev/null | grep '"type": "VOICE"' | grep -oE '"value": "[0-9a-f]{30}"' | cut -d \" -f 4 | blhexbit | sed -re "s/(.)(.)(.)(.) (.)(.)(.)(.) /\8\7\6\5\4\3\2\1/g" | sed -re "s/^([01]{20})/\1_/g"
 You now have raw audio frames. You can use the aforementioned method to decode them.
